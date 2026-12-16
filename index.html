@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><meta name="description" content="EPSON PRINT - impresión de tickets desde Android">
+<link rel="manifest" href="manifest.webmanifest">
+<title>EPSON PRINT</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--bg:#f2f5f9;--ink:#172536;--muted:#607184}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#10243a,#1769aa);color:white;padding:25px 18px 30px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px;letter-spacing:.5px}header p{margin:6px 0 0;color:#d9e9f7}
+main{max-width:720px;margin:18px auto;padding:0 14px 40px}.card{background:white;border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #132a4010}
+h2{font-size:18px;margin:0 0 13px}.hint{color:var(--muted);font-size:13px;line-height:1.5}
+label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #cbd5df;border-radius:11px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:145px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{width:100%;border:0;border-radius:12px;padding:14px 15px;font-weight:750;font-size:15px;background:var(--blue);color:white;margin-top:12px}
+button.secondary{background:#e8f0f7;color:#173b59}button:disabled{opacity:.5}
+.status{padding:12px;border-radius:10px;background:#edf2f7;color:#34495e;font-size:14px;line-height:1.5;margin-top:12px}
+.status.ok{background:#e5f6ed;color:#17633a}.status.err{background:#fff0ed;color:#9a3022}
+.pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#e5eef8;color:#1b5687;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 20px 28px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+<script src="assets/epos-2.39.0.js"></script>
+</head>
+<body>
+<header><h1>🖨️ EPSON PRINT</h1><p>Imprime tickets desde tu Android por Wi‑Fi</p></header>
+<main>
+<section class="card">
+<h2>1. Conectar impresora</h2>
+<p class="hint">La Epson TM‑T20IV‑SP debe estar conectada a la misma red que el celular. Introduce la IP que le asignó tu router.</p>
+<div class="grid">
+<div><label for="ip">IP de impresora</label><input id="ip" inputmode="decimal" placeholder="192.168.1.50"></div>
+<div><label for="port">Puerto</label><select id="port"><option value="8008">8008 · ePOS (normal)</option><option value="8043">8043 · SSL (si está configurado)</option></select></div>
+</div>
+<label for="device">ID de impresora</label><input id="device" value="local_printer">
+<button id="connect">Conectar</button>
+<button class="secondary" id="disconnect" disabled>Desconectar</button>
+<div id="status" class="status">Estado: desconectado. Primero configura la red de la impresora.</div>
+</section>
+<section class="card">
+<h2>2. Crear ticket</h2>
+<label for="business">Nombre del negocio</label><input id="business" value="MI NEGOCIO">
+<label for="body">Contenido</label><textarea id="body">Gracias por su compra
+Vuelva pronto
+
+------------------------------
+TOTAL: $0.00</textarea>
+<div class="grid">
+<div><label for="align">Alineación</label><select id="align"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></div>
+<div><label for="cut">Cortar papel</label><select id="cut"><option value="yes">Sí</option><option value="no">No</option></select></div>
+</div>
+<button id="print" disabled>Imprimir ticket</button>
+<button class="secondary" id="test" disabled>Imprimir prueba</button>
+<p class="hint">La impresión real requiere el SDK oficial de Epson y una impresora con ePOS habilitado en red. No es una vista previa simulada.</p>
+</section>
+<section class="card">
+<h2>Requisitos de conexión</h2>
+<p class="hint"><span class="pill">Importante</span> Para Wi‑Fi, este modelo necesita una interfaz inalámbrica compatible, como el adaptador Epson OT‑WL06, o una conexión LAN instalada. La app web no puede añadir Wi‑Fi a la impresora por software.</p>
+<p class="hint">Abre la aplicación en Chrome Android y permite el acceso a la red local si el navegador lo solicita. Para publicar en GitHub Pages se requiere HTTPS. En ciertos móviles, la política de seguridad del navegador puede impedir conexiones directas a impresoras con certificados no confiables.</p>
+</section>
+</main>
+<footer>EPSON PRINT · Aplicación web progresiva · Proyecto independiente, no oficial de Epson.</footer>
+<script src="app.js"></script>
+</body></html>
